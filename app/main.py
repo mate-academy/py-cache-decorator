@@ -4,6 +4,7 @@ from typing import Callable
 
 def cache(func: Callable) -> Callable:
     storage = {}
+
     @wraps(func)
     def wrapper(*args, **kwargs):
         key = (args, tuple(sorted(kwargs.items())))
