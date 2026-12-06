@@ -1,6 +1,19 @@
-from typing import Callable
+from typing import Any, Callable
+from functools import wraps
 
 
 def cache(func: Callable) -> Callable:
-    # Write your code here
-    pass
+    cached_results = {}
+
+    @wraps(func)
+    def wrapper(*args, **kwargs) -> Any:
+        key = (args, tuple(sorted(kwargs.items())))
+        if key in cached_results:
+            print("Getting from cache")
+            return cached_results[key]
+
+        print("Calculating new result")
+        cached_results[key] = func(*args, **kwargs)
+        return cached_results[key]
+
+    return wrapper
