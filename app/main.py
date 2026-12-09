@@ -1,13 +1,18 @@
 from typing import Any, Callable
+import inspect
 from functools import wraps
 
 
 def cache(func: Callable) -> Callable:
     cache_dict = {}
+    signature = inspect.signature(func)
 
     @wraps(func)
     def wrapped(*args: Any, **kwargs: Any) -> Any:
-        key = (args, tuple[tuple[str, Any]](sorted(kwargs.items())))
+        bound = signature.bind(*args, **kwargs)
+        bound.apply_defaults()
+        key = tuple(bound.arguments.items())
+
         if key in cache_dict:
             print("Getting from cache")
             return cache_dict[key]
