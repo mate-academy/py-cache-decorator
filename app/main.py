@@ -5,7 +5,7 @@ def cache(func: Callable) -> Callable:
     calculated = {}
 
     def inner(*args) -> int:
-        key = str(args)
+        key = args
 
         if key in calculated:
             print("Getting from cache")
