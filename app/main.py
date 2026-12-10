@@ -4,8 +4,7 @@ from typing import Callable
 def cache(func: Callable) -> Callable:
     calculated = {}
 
-    def inner(*args):
-        nonlocal calculated
+    def inner(*args) -> int:
         key = str(args)
 
         if key in calculated:
