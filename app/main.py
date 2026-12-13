@@ -1,6 +1,29 @@
-from typing import Callable
+from typing import Callable, Any
 
 
 def cache(func: Callable) -> Callable:
-    # Write your code here
-    pass
+    result = {}
+
+    def inner(*args, **kwargs) -> Any:
+        key = (args, tuple(sorted(kwargs.items())))
+
+        if key in result:
+            print("Getting from cache")
+            return result[key]
+        else:
+            print("Calculating new result")
+            calculated_result = func(*args, **kwargs)
+            result[key] = calculated_result
+            return calculated_result
+
+    return inner
+
+
+@cache
+def long_time_func(first_num: int, second_num: int, third_num: int) -> int:
+    return (first_num ** second_num ** third_num) % (first_num * third_num)
+
+
+@cache
+def long_time_func_2(n_tuple: tuple, power: int) -> list:
+    return [number ** power for number in n_tuple]
