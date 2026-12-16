@@ -1,9 +1,10 @@
-from typing import Callable
+from typing import Callable, Any
 
 
 def cache(func: Callable) -> Callable:
     saved_results = {}
-    def wrapper(*args, **kwargs):
+
+    def wrapper(*args, **kwargs) -> Any:
         key = (args, tuple(sorted(kwargs.items())))
         if key in saved_results:
             print("Getting from cache")
@@ -14,6 +15,3 @@ def cache(func: Callable) -> Callable:
             saved_results[key] = result
             return result
     return wrapper
-
-
-
