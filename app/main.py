@@ -1,11 +1,13 @@
+
 from functools import wraps
+from typing import Callable, Any
 
 
-def cache(func):
+def cache(func: Callable) -> Callable:
     results = {}
 
     @wraps(func)
-    def wrapper(*args, **kwargs):
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
         key = (args, tuple(sorted(kwargs.items())))
 
         if key in results:
@@ -19,4 +21,3 @@ def cache(func):
         return result
 
     return wrapper
-
