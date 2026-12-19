@@ -8,8 +8,8 @@ def cache(func: Callable) -> Callable:
 
     @wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
-        run_key = f"{func.__name__}{args}"
-        if cache_storage.get(run_key) is None:
+        run_key = f"{func.__name__}{args}{kwargs}"
+        if run_key not in cache_storage:
             print("Calculating new result")
             cache_storage[run_key] = func(*args, **kwargs)
         else:
