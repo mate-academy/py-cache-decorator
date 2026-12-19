@@ -1,6 +1,17 @@
-from typing import Callable
-
+from typing import Callable,Any
+from functools import wraps
 
 def cache(func: Callable) -> Callable:
-    # Write your code here
-    pass
+    cache_storage = {}
+    @wraps(func)
+    def wrapper(*args: Any, **kwargs: Any) ->Any:
+        run_key = f"{func.__name__}{args}"
+        if cache_storage.get(run_key) is None:
+            print("Calculating new result")
+            cache_storage[run_key] = func(*args, **kwargs)
+        else:
+            print("Getting from cache")
+        return cache_storage[run_key]
+
+    return wrapper
+
