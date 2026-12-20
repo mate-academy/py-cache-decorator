@@ -1,24 +1,19 @@
-from typing import Callable
+from typing import Any, Callable
 from functools import wraps
 
-def cache(func: Callable) -> Callable:
 
-    cache = {}
+def cache(func: Callable) -> Callable:
+    stored = {}
 
     @wraps(func)
-    def wrapper(*args, **kwargs):
+    def wrapper(*args, **kwargs) -> Any:
         key = (args, frozenset(kwargs.items()))
-        if key not in cache:
-            cache[key] = func(*args, **kwargs)
-        return cache[key]
+        if key in stored:
+            print("Getting from cache")
+            return stored[key]
+        print("Calculating new result")
+        result = func(*args, **kwargs)
+        stored[key] = result
+        return result
 
     return wrapper
-
-
-@cache
-def long_time_func(a: int, b: int, c: int) -> int:
-    return (a ** b ** c) % (a * c)
-
-@cache
-def long_time_func_2(n_tuple: tuple, power: int) -> int:
-    return [number ** power for number in n_tuple]
