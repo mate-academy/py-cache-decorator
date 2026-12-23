@@ -14,12 +14,3 @@ def cache(func: Callable) -> Callable:
             return result_dict[args]
     return wrapper
 
-
-@cache
-def square(number: int) -> int:
-    return number * 2
-
-
-@cache
-def cube(number: int) -> int:
-    return number ** 3
