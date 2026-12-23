@@ -13,10 +13,9 @@ def cache(func: Callable) -> Callable:
 
         key = func_name + args_str + kwargs_str
 
-        cached_result = cache_store.get(key, None)
-        if cached_result is not None:
+        if key in cache_store:
             print("Getting from cache")
-            return cached_result
+            return cache_store[key]
         else:
             print("Calculating new result")
             cache_store[key] = func(*args, **kwargs)
