@@ -8,8 +8,15 @@ def cache(func: Callable) -> Callable:
     @wraps(func)
     def inner(*args, **kwargs) -> Any:
         func_name = func.__name__
-        args_str = "".join(str(args))
-        kwargs_str = "".join(str(kwargs))
+
+        args_str = ""
+        for arg in args:
+            if isinstance(arg, tuple):
+                args_str += str(sorted(arg))
+            else:
+                args_str += str(arg)
+
+        kwargs_str = str(sorted(kwargs))
 
         key = func_name + args_str + kwargs_str
 
