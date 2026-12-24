@@ -6,7 +6,7 @@ def cache(func: Callable) -> Callable:
     results = {}
 
     @wraps(func)
-    def wrapper(*args, **kwargs):
+    def wrapper(*args, **kwargs) -> object:
         key = (args, tuple(sorted(kwargs.items())))
 
         if key in results:
