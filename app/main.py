@@ -4,7 +4,7 @@ from typing import Callable
 def cache(func: Callable) -> Callable:
     cache_result = {}
 
-    def wrapper(*positional, **named):
+    def wrapper(*positional, **named) -> Callable:
         key = (positional, tuple(sorted(named.items())))
 
         if key not in cache_result:
