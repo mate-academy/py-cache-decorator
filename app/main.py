@@ -4,13 +4,15 @@ from typing import Callable, Any
 def cache(func: Callable) -> Callable:
     results = {}
 
-    def wrapper(*args: Any) -> Any:
-        if args in results:
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        key = (args, tuple(sorted(kwargs.items())))
+
+        if key in results:
             print("Getting from cache")
-            return results[args]
+            return results[key]
 
         print("Calculating new result")
-        results[args] = func(*args)
-        return results[args]
+        results[key] = func(*args, **kwargs)
+        return results[key]
 
     return wrapper
