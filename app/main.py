@@ -5,13 +5,13 @@ def cache(func: Callable) -> Callable:
     cached = {}
 
     def inner(*args, **kwargs) -> Any:
-        if args in cached:
+        key = (args, tuple(sorted(kwargs.items())))
+        if key in cached:
             print("Getting from cache")
-            return cached[args]
-        else:
-            res = func(*args, **kwargs)
-            cached[args] = res
-            print("Calculating new result")
-            return res
+            return cached[key]
+
+        print("Calculating new result")
+        cached[key] = func(*args, **kwargs)
+        return cached[key]
 
     return inner
