@@ -2,5 +2,15 @@ from typing import Callable
 
 
 def cache(func: Callable) -> Callable:
-    # Write your code here
-    pass
+    cached = {}
+    def inner(*args, **kwargs):
+        if args in cached:
+            print("Getting from cache")
+            return cached[args]
+        else:
+            res = func(*args, **kwargs)
+            cached[args] = res
+            print("Calculating new result")
+            return res
+
+    return inner
