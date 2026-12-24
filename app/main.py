@@ -2,16 +2,16 @@ from typing import Callable
 
 
 def cache(func: Callable) -> Callable:
-    # Write your code here\
     cache_result = {}
 
-    def wrapper(*args) -> Callable:
+    def wrapper(*positional, **named):
+        key = (positional, tuple(sorted(named.items())))
 
-        if args not in cache_result:
-            cache_result[args] = func(*args)
+        if key not in cache_result:
+            cache_result[key] = func(*positional, **named)
             print("Calculating new result")
-            return cache_result[args]
+            return cache_result[key]
         else:
-            print("Calculating from cache")
-            return cache_result[args]
+            print("Getting from cache")
+            return cache_result[key]
     return wrapper
