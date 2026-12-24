@@ -1,9 +1,10 @@
-from typing import Callable
+from typing import Any, Callable
 
 
 def cache(func: Callable) -> Callable:
     cached = {}
-    def inner(*args, **kwargs):
+
+    def inner(*args, **kwargs) -> Any:
         if args in cached:
             print("Getting from cache")
             return cached[args]
