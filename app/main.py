@@ -8,8 +8,8 @@ def cache(func: Callable) -> Callable:
         key = (positional, tuple(sorted(named.items())))
 
         if key not in cache_result:
-            cache_result[key] = func(*positional, **named)
             print("Calculating new result")
+            cache_result[key] = func(*positional, **named)
             return cache_result[key]
         else:
             print("Getting from cache")
