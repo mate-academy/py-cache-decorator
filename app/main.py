@@ -14,5 +14,3 @@ def cache(func: Callable) -> Callable:
             print("Getting from cache")
             return result[data]
     return wrapper
-
-
