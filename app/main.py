@@ -1,9 +1,9 @@
-from typing import Callable
+from typing import Callable, Any
 
 
 def cache(func: Callable) -> Callable:
     result = {}
-    def wrapper(*args, **kwargs):
+    def wrapper(*args, **kwargs)-> Any:
         data = args
         if data not in result :
             print("Calculating new result")
@@ -12,3 +12,4 @@ def cache(func: Callable) -> Callable:
         else:
             print("Getting from cache ")
             return result[data]
+
