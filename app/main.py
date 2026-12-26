@@ -10,9 +10,9 @@ def cache(func: Callable) -> Callable:
         key = (args, tuple(sorted(kwargs.items())))
         if key not in cached:
             cached[key] = func(*args, **kwargs)
-            print("First call")
+            print("Calculating new result")
         else:
-            print("Using cache")
+            print("Getting from cache")
         return cached[key]
 
     return wrapper
