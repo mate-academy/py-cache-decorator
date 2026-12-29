@@ -6,7 +6,7 @@ def cache(func: Callable) -> Callable:
     cache_storage = {}
 
     @wraps(func)
-    def wrapper(*args: Any, **kwargs: Any):
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
         key = (args, tuple(sorted(kwargs.items())))
         if key not in cache_storage:
             print("Calculating new result")
