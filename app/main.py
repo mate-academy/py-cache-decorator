@@ -3,15 +3,15 @@ from typing import Callable, Any
 
 
 def cache(func: Callable) -> Callable:
-    storage = {}
+    cache_storage = {}
 
     @wraps(func)
     def wrapper(*args: Any, **kwargs: Any):
         key = (args, tuple(sorted(kwargs.items())))
-        if key not in storage:
+        if key not in cache_storage:
             print("Calculating new result")
-            storage[key] = func(*args, **kwargs)
+            cache_storage[key] = func(*args, **kwargs)
         else:
             print("Getting from cache")
-        return storage[key]
+        return cache_storage[key]
     return wrapper
